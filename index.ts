@@ -80,6 +80,8 @@ export default Plugin.define({
   async setup(ctx) {
     const config = ctx.options as Config;
     const directTools = new Map<string, DirectTool>();
+    let cachedInstructions = "";
+    let invalidateCache = true;
 
     // Expose selected tools directly instead of through Code Mode.
     await ctx.tool.transform((editor) => {
@@ -106,10 +108,7 @@ export default Plugin.define({
         });
       }
 
-      console.log(
-        "[mcp-direct] Direct tools:",
-        [...directTools.keys()],
-      );
+      invalidateCache = true;
     });
 
     // Inject routing instructions into the actual system prompt.
@@ -119,9 +118,14 @@ export default Plugin.define({
 
       if (tools.length === 0) return;
 
+      cachedInstructions = invalidateCache
+        ? buildInstructions(tools, config)
+        : cachedInstructions;
+      invalidateCache = false;
+
       event.system.push({
         type: "text",
-        text: buildInstructions(tools, config),
+        text: cachedInstructions,
       });
     });
   },
