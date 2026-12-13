@@ -1,0 +1,9 @@
+{
+  "name": "opencode-disable-codemode-specific-tools",
+  "module": "index.ts",
+  "version": "1.0.0",
+  "dependencies": {
+    "@opencode/plugin": "^2.4.0"
+  },
+  "license": "MIT"
+}
