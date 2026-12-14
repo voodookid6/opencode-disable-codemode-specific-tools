@@ -2,6 +2,10 @@
   "name": "opencode-disable-codemode-specific-tools",
   "module": "index.ts",
   "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voodookid6/opencode-disable-codemode-specific-tools.git"
+  },
   "dependencies": {
     "@opencode/plugin": "^2.4.0"
   },
