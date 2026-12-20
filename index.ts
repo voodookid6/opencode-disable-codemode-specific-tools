@@ -83,7 +83,7 @@ export default Plugin.define({
     let cachedInstructions = "";
     let invalidateCache = true;
 
-    // Expose selected tools directly instead of through Code Mode.
+    // Place selected tools in the top-level tool list.
     await ctx.tool.transform((editor) => {
       directTools.clear();
 
@@ -109,6 +109,18 @@ export default Plugin.define({
       }
 
       invalidateCache = true;
+    });
+
+    await ctx.tool.hook("execute.before", async (event) => {
+      if (!event.codemode || !event.info) return;
+
+      const server = event.info.options?.namespace;
+      if (typeof server !== "string") return;
+      if (!isSelected(config[server], event.info.name)) return;
+
+      throw new Error(
+        `Tool "${event.tool}" is direct-only. Call it as a top-level tool outside Code Mode.`,
+      );
     });
 
     // Inject routing instructions into the actual system prompt.

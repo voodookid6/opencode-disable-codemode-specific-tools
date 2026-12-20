@@ -1,13 +1,10 @@
 # opencode-disable-codemode-specific-tool
 
-An OpenCode plugin that exposes selected MCP tools as **native top-level tools** instead of only being available through Code Mode.
+An OpenCode plugin that makes selected MCP tools **direct-only**.
 
 ## What it does
 
-By default, MCP tools are only accessible through OpenCode's Code Mode (via `execute` + `tools["server"].tool_name`). This plugin lets you configure specific tools from specific MCP servers to be exposed as **direct native tools** (e.g., `jupyter-notebook-mcp_read_cell` instead of `tools["jupyter-notebook-mcp"].read_cell`).
-
-This is useful for tools you want their full schema output to get added to the context directly without allowing codemode 
-to omit part of it
+Selected MCP tools are exposed as top-level tools such as `jupyter-notebook-mcp_read_cell`. Calls to those tools from Code Mode's `execute` are rejected before the MCP server is called, including on OpenCode 2.6.6, where Code Mode can also reach offered top-level tools. Native calls return the tool output directly to the session.
 
 ## Installation + Configuration
 
@@ -29,8 +26,9 @@ Add the plugin to your OpenCode config (`~/.config/opencode/plugin.json` or proj
 
 ### Configuration format
 
-The `options` object maps **MCP server names** (namespaces) to **arrays of tool names** to expose directly.
+The `options` object maps **MCP server names** (namespaces) to tool selections.
 
 | Value | Meaning |
 |-------|---------|
-| `["tool1", "tool2"]` | Expose only these specific tools
+| `["tool1", "tool2"]` | Make the listed tools direct-only |
+| `true` | Make every tool on that server direct-only |
